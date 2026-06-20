@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 
 import 'observation_record_saver.dart';
 
-const Map<String, String> _birdPresets = {
-  '身近な鳥': '["スズメ", "ツバメ", "メジロ", "ヒヨドリ", "カワセミ"]',
-  '水辺の鳥': '["カルガモ", "アオサギ", "コサギ", "カイツブリ", "オオバン"]',
+const Map<String, List<String>> _birdPresets = {
+  '身近な鳥': <String>['スズメ', 'ツバメ', 'メジロ', 'ヒヨドリ', 'カワセミ'],
+  '水辺の鳥': <String>['カルガモ', 'アオサギ', 'コサギ', 'カイツブリ', 'オオバン'],
 };
 
 void main() {
@@ -56,7 +56,9 @@ class _BirdObservationPageState extends State<BirdObservationPage> {
   void initState() {
     super.initState();
     _selectedPreset = _birdPresets.keys.first;
-    _jsonController = TextEditingController(text: _birdPresets[_selectedPreset]);
+    _jsonController = TextEditingController(
+      text: _presetJson(_birdPresets[_selectedPreset]!),
+    );
     _loadBirdList();
   }
 
@@ -136,7 +138,7 @@ class _BirdObservationPageState extends State<BirdObservationPage> {
                 }
                 setState(() {
                   _selectedPreset = value;
-                  _jsonController.text = _birdPresets[value]!;
+                  _jsonController.text = _presetJson(_birdPresets[value]!);
                 });
                 _loadBirdList();
               },
@@ -334,7 +336,7 @@ class _BirdObservationPageState extends State<BirdObservationPage> {
       throw const FormatException('Unsupported JSON item');
     }
 
-    return species.toList(growable: false);
+    return species.toList();
   }
 
   String _nextSpeciesInputText() {
@@ -343,6 +345,10 @@ class _BirdObservationPageState extends State<BirdObservationPage> {
       return _speciesController.text;
     }
     return _selectedSpecies!;
+  }
+
+  String _presetJson(List<String> species) {
+    return jsonEncode(species);
   }
 
   void _addSpecies() {
