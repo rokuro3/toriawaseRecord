@@ -341,10 +341,10 @@ class _BirdObservationPageState extends State<BirdObservationPage> {
 
   String _nextSpeciesInputText() {
     final String currentText = _speciesController.text.trim();
-    if (currentText.isNotEmpty || _selectedSpecies == null) {
-      return _speciesController.text;
+    if (currentText.isEmpty && _selectedSpecies != null) {
+      return _selectedSpecies!;
     }
-    return _selectedSpecies!;
+    return _speciesController.text;
   }
 
   String _presetJson(List<String> species) {
