@@ -297,10 +297,7 @@ class _BirdObservationPageState extends State<BirdObservationPage> {
       setState(() {
         _availableSpecies = species;
         _selectedSpecies = species.isEmpty ? null : species.first;
-        _speciesController.text =
-            _speciesController.text.trim().isEmpty && _selectedSpecies != null
-            ? _selectedSpecies!
-            : _speciesController.text;
+        _speciesController.text = _nextSpeciesInputText();
         _jsonError = null;
         _statusMessage = '${species.length}件の鳥一覧を読み込みました。';
       });
@@ -338,6 +335,14 @@ class _BirdObservationPageState extends State<BirdObservationPage> {
     }
 
     return species.toList(growable: false);
+  }
+
+  String _nextSpeciesInputText() {
+    final String currentText = _speciesController.text.trim();
+    if (currentText.isNotEmpty || _selectedSpecies == null) {
+      return _speciesController.text;
+    }
+    return _selectedSpecies!;
   }
 
   void _addSpecies() {

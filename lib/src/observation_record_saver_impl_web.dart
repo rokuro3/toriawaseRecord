@@ -12,18 +12,19 @@ class _WebObservationRecordSaver implements ObservationRecordSaver {
 
   @override
   Future<void> save({required String filename, required String content}) async {
-    final uri = Uri.dataFromString(
+    final Uri dataUri = Uri.dataFromString(
       content,
       mimeType: 'text/plain',
       encoding: utf8,
     );
 
-    final anchor = html.AnchorElement(href: uri.toString())
+    final html.AnchorElement downloadAnchor =
+        html.AnchorElement(href: dataUri.toString())
       ..download = filename
       ..style.display = 'none';
 
-    html.document.body?.children.add(anchor);
-    anchor.click();
-    anchor.remove();
+    html.document.body?.children.add(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
   }
 }
